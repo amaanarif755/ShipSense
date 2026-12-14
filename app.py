@@ -47,131 +47,206 @@ st.set_page_config(
 )
 
 # ---------------------------------------------------------------------------
-# Deep-Slate + Ice-Blue Dark Glassmorphic Styling (No Yellow)
+# Google Gemini-Inspired Midnight Aurora + Ice-Blue Typography & Layout CSS
 # ---------------------------------------------------------------------------
 CUSTOM_CSS = """
 <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+
     :root {
-        --bg-main: #0B1220;
-        --bg-card: rgba(17, 28, 48, 0.72);
-        --border-ice: rgba(56, 189, 248, 0.22);
-        --ice-primary: #38BDF8;
-        --ice-soft: #7DD3FC;
-        --text-main: #E2E8F0;
-        --text-muted: #94A3B8;
+        --bg-canvas: #070B14;
+        --surface-1: rgba(15, 23, 42, 0.68);
+        --surface-2: rgba(20, 31, 56, 0.78);
+        --border-subtle: rgba(148, 163, 184, 0.14);
+        --border-glow: rgba(56, 189, 248, 0.34);
+        --gemini-blue: #60A5FA;
+        --gemini-cyan: #38BDF8;
+        --gemini-indigo: #A5B4FC;
         --emerald: #34D399;
         --coral: #FB7185;
-        --indigo: #818CF8;
+        --text-primary: #F1F5F9;
+        --text-secondary: #94A3B8;
+    }
+
+    html, body, [class*="css"] {
+        font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+    }
+
+    code, pre, .mono {
+        font-family: 'JetBrains Mono', monospace !important;
     }
 
     .stApp {
-        background: radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.09), transparent 38%),
-                    radial-gradient(circle at 88% 12%, rgba(129, 140, 248, 0.08), transparent 36%),
-                    linear-gradient(180deg, #09101D 0%, #0D1628 100%);
-        color: var(--text-main);
+        background:
+            radial-gradient(ellipse 65% 45% at 15% 0%, rgba(56, 189, 248, 0.13), transparent 60%),
+            radial-gradient(ellipse 55% 40% at 85% 5%, rgba(129, 140, 248, 0.12), transparent 60%),
+            linear-gradient(180deg, #070B14 0%, #0A1120 100%);
+        color: var(--text-primary);
+    }
+
+    .block-container {
+        padding-top: 2rem !important;
+        padding-bottom: 3rem !important;
+        max-width: 1320px !important;
     }
 
     section[data-testid="stSidebar"] {
-        background: rgba(10, 17, 31, 0.94);
-        border-right: 1px solid rgba(56, 189, 248, 0.16);
+        background: rgba(8, 13, 25, 0.96) !important;
+        border-right: 1px solid var(--border-subtle) !important;
     }
 
-    .glass-hero {
-        background: linear-gradient(135deg, rgba(17, 28, 48, 0.85), rgba(13, 24, 42, 0.9));
-        border: 1px solid rgba(56, 189, 248, 0.28);
-        border-radius: 16px;
-        padding: 1.35rem 1.6rem;
+    /* Hero Banner */
+    .gemini-hero {
+        position: relative;
+        background: linear-gradient(135deg, rgba(16, 26, 48, 0.84) 0%, rgba(12, 19, 36, 0.92) 100%);
+        border: 1px solid rgba(96, 165, 250, 0.24);
+        border-radius: 20px;
+        padding: 1.55rem 1.85rem;
         margin-bottom: 1rem;
-        backdrop-filter: blur(12px);
-        box-shadow: 0 12px 32px rgba(2, 8, 23, 0.45);
+        backdrop-filter: blur(18px);
+        box-shadow: 0 20px 50px rgba(2, 6, 23, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.05);
     }
 
-    .hero-badge {
-        display: inline-block;
-        padding: 0.22rem 0.7rem;
+    .hero-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.26rem 0.78rem;
         border-radius: 999px;
-        font-size: 0.74rem;
+        font-size: 0.72rem;
         font-weight: 600;
-        letter-spacing: 0.04em;
+        letter-spacing: 0.06em;
         text-transform: uppercase;
-        color: #7DD3FC;
-        background: rgba(56, 189, 248, 0.12);
-        border: 1px solid rgba(56, 189, 248, 0.32);
-        margin-bottom: 0.55rem;
+        color: #BAE6FD;
+        background: linear-gradient(90deg, rgba(56, 189, 248, 0.16), rgba(129, 140, 248, 0.16));
+        border: 1px solid rgba(125, 211, 252, 0.28);
+        margin-bottom: 0.75rem;
     }
 
     .hero-title {
-        font-size: 1.85rem;
-        font-weight: 700;
+        font-family: 'Plus Jakarta Sans', sans-serif !important;
+        font-size: 2.25rem;
+        font-weight: 800;
+        letter-spacing: -0.03em;
         margin: 0;
-        color: #F8FAFC;
-        letter-spacing: -0.02em;
+        line-height: 1.12;
+        background: linear-gradient(95deg, #F8FAFC 0%, #93C5FD 48%, #C4B5FD 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
     }
 
     .hero-subtitle {
-        font-size: 0.94rem;
+        font-size: 0.96rem;
+        line-height: 1.55;
         color: #94A3B8;
-        margin-top: 0.35rem;
+        margin-top: 0.5rem;
         margin-bottom: 0;
+        max-width: 860px;
+    }
+
+    .transparency-bar {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        background: rgba(15, 23, 42, 0.62);
+        border: 1px solid var(--border-subtle);
+        border-left: 3px solid var(--gemini-cyan);
+        border-radius: 12px;
+        padding: 0.7rem 1rem;
+        font-size: 0.83rem;
+        color: #CBD5E1;
+        margin-bottom: 1.15rem;
+    }
+
+    /* Equal-Height CSS Grid KPI Cards */
+    .kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.95rem;
+        margin-bottom: 1.25rem;
+    }
+
+    @media (max-width: 980px) {
+        .kpi-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
     }
 
     .kpi-card {
-        background: rgba(17, 28, 48, 0.74);
-        border: 1px solid rgba(56, 189, 248, 0.20);
-        border-radius: 14px;
-        padding: 0.95rem 1.15rem;
-        backdrop-filter: blur(10px);
-        transition: border-color 0.2s ease, transform 0.2s ease;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 114px;
+        background: var(--surface-1);
+        border: 1px solid var(--border-subtle);
+        border-radius: 16px;
+        padding: 1.05rem 1.2rem;
+        backdrop-filter: blur(14px);
+        transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
     }
 
     .kpi-card:hover {
-        border-color: rgba(56, 189, 248, 0.45);
-        transform: translateY(-1px);
+        border-color: var(--border-glow);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 28px rgba(14, 165, 233, 0.10);
     }
 
     .kpi-label {
-        font-size: 0.76rem;
+        font-size: 0.72rem;
+        font-weight: 600;
         text-transform: uppercase;
-        letter-spacing: 0.05em;
-        color: #94A3B8;
-        margin-bottom: 0.28rem;
+        letter-spacing: 0.07em;
+        color: var(--text-secondary);
+        margin-bottom: 0.35rem;
     }
 
     .kpi-value {
-        font-size: 1.5rem;
-        font-weight: 700;
-        color: #F1F5F9;
+        font-family: 'JetBrains Mono', monospace !important;
+        font-size: 1.58rem;
+        font-weight: 600;
+        color: #F8FAFC;
+        letter-spacing: -0.02em;
         line-height: 1.2;
     }
 
-    .kpi-delta {
+    .kpi-sub {
         font-size: 0.78rem;
         color: #7DD3FC;
-        margin-top: 0.25rem;
+        margin-top: 0.45rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
 
-    .roi-card {
-        background: linear-gradient(145deg, rgba(17, 29, 50, 0.88), rgba(12, 21, 38, 0.92));
-        border: 1px solid rgba(56, 189, 248, 0.30);
-        border-radius: 16px;
-        padding: 1.25rem 1.4rem;
-        margin-top: 0.5rem;
-        box-shadow: 0 10px 28px rgba(2, 6, 23, 0.45);
+    .kpi-sub-emerald { color: #34D399; }
+    .kpi-sub-coral { color: #FB7185; }
+    .kpi-sub-muted { color: #94A3B8; }
+
+    /* ROI Decision Card */
+    .roi-header-card {
+        background: linear-gradient(135deg, rgba(18, 30, 56, 0.88), rgba(13, 21, 40, 0.94));
+        border: 1px solid rgba(96, 165, 250, 0.28);
+        border-radius: 18px;
+        padding: 1.25rem 1.45rem;
+        margin: 0.9rem 0 0.95rem 0;
+        box-shadow: 0 14px 36px rgba(2, 6, 23, 0.45);
     }
 
     .verdict-pill {
-        display: inline-block;
-        padding: 0.28rem 0.85rem;
+        display: inline-flex;
+        align-items: center;
+        padding: 0.34rem 0.95rem;
         border-radius: 999px;
-        font-size: 0.80rem;
+        font-size: 0.78rem;
         font-weight: 700;
-        letter-spacing: 0.04em;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
     }
 
     .verdict-favorable {
         background: rgba(52, 211, 153, 0.14);
         color: #34D399;
-        border: 1px solid rgba(52, 211, 153, 0.4);
+        border: 1px solid rgba(52, 211, 153, 0.42);
     }
 
     .verdict-caution {
@@ -186,47 +261,273 @@ CUSTOM_CSS = """
         border: 1px solid rgba(251, 113, 133, 0.45);
     }
 
-    .transparency-note {
-        background: rgba(15, 23, 42, 0.72);
-        border-left: 3px solid #38BDF8;
-        border-radius: 0 10px 10px 0;
-        padding: 0.65rem 0.95rem;
-        font-size: 0.83rem;
-        color: #CBD5E1;
+    .insight-panel {
+        background: var(--surface-1);
+        border: 1px solid var(--border-subtle);
+        border-radius: 16px;
+        padding: 1.15rem 1.3rem;
         margin-bottom: 1rem;
     }
 
+    .copilot-callout {
+        background: linear-gradient(135deg, rgba(56, 189, 248, 0.11), rgba(129, 140, 248, 0.09));
+        border: 1px solid rgba(125, 211, 252, 0.26);
+        border-radius: 14px;
+        padding: 1rem 1.15rem;
+        font-size: 0.92rem;
+        line-height: 1.58;
+        color: #E2E8F0;
+        margin-bottom: 0.95rem;
+    }
+
+    .risk-list {
+        margin: 0;
+        padding-left: 1.1rem;
+        color: #CBD5E1;
+        font-size: 0.88rem;
+        line-height: 1.6;
+    }
+
+    .risk-list li {
+        margin-bottom: 0.45rem;
+    }
+
+    /* Tabs */
     div[data-baseweb="tab-list"] {
-        gap: 0.5rem;
-        background: rgba(15, 23, 42, 0.65);
-        padding: 0.35rem;
-        border-radius: 12px;
-        border: 1px solid rgba(56, 189, 248, 0.16);
+        gap: 0.45rem;
+        background: rgba(15, 23, 42, 0.70);
+        padding: 0.38rem;
+        border-radius: 14px;
+        border: 1px solid var(--border-subtle);
+        margin-bottom: 0.75rem;
     }
 
     button[data-baseweb="tab"] {
-        border-radius: 9px !important;
+        border-radius: 10px !important;
         color: #94A3B8 !important;
         font-weight: 600 !important;
+        font-size: 0.88rem !important;
+        padding: 0.5rem 1rem !important;
+        transition: all 0.18s ease !important;
     }
 
     button[data-baseweb="tab"][aria-selected="true"] {
-        background: rgba(56, 189, 248, 0.16) !important;
-        color: #7DD3FC !important;
-        border: 1px solid rgba(56, 189, 248, 0.35) !important;
+        background: linear-gradient(135deg, rgba(56, 189, 248, 0.20), rgba(129, 140, 248, 0.18)) !important;
+        color: #F8FAFC !important;
+        border: 1px solid rgba(125, 211, 252, 0.36) !important;
+    }
+
+    /* Buttons & Inputs */
+    .stButton > button[kind="primary"] {
+        background: linear-gradient(135deg, #38BDF8 0%, #6366F1 100%) !important;
+        color: #070B14 !important;
+        font-weight: 700 !important;
+        border: none !important;
+        border-radius: 12px !important;
+        padding: 0.55rem 1.2rem !important;
+        box-shadow: 0 6px 20px rgba(56, 189, 248, 0.25) !important;
+    }
+
+    .stButton > button[kind="primary"]:hover {
+        filter: brightness(1.08);
+        transform: translateY(-1px);
+    }
+
+    .stTextArea textarea, .stTextInput input {
+        background: rgba(12, 19, 36, 0.85) !important;
+        border: 1px solid rgba(148, 163, 184, 0.20) !important;
+        border-radius: 12px !important;
+        color: #F1F5F9 !important;
+    }
+
+    .section-heading {
+        font-size: 1.18rem;
+        font-weight: 700;
+        color: #F8FAFC;
+        letter-spacing: -0.01em;
+        margin: 0.25rem 0 0.2rem 0;
+    }
+
+    .section-caption {
+        font-size: 0.86rem;
+        color: #94A3B8;
+        margin-bottom: 1rem;
     }
 </style>
 """
 st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
 
-PLOTLY_LAYOUT = dict(
-    paper_bgcolor="rgba(0,0,0,0)",
-    plot_bgcolor="rgba(15, 23, 42, 0.55)",
-    font=dict(color="#E2E8F0", family="sans-serif"),
-    margin=dict(l=16, r=16, t=42, b=16),
-    xaxis=dict(gridcolor="rgba(148, 163, 184, 0.12)", zerolinecolor="rgba(148, 163, 184, 0.16)"),
-    yaxis=dict(gridcolor="rgba(148, 163, 184, 0.12)", zerolinecolor="rgba(148, 163, 184, 0.16)"),
-)
+
+# ---------------------------------------------------------------------------
+# Overlap-Free Plotly Styling & Chart Builders
+# ---------------------------------------------------------------------------
+def base_plotly_layout(
+    title: str,
+    height: int = 360,
+    xaxis_title: str | None = None,
+    yaxis_title: str | None = None,
+    margin: dict[str, int] | None = None,
+    show_top_legend: bool = True,
+) -> dict[str, Any]:
+    """Return a clean, consistent, non-overlapping Plotly layout."""
+    layout: dict[str, Any] = {
+        "paper_bgcolor": "rgba(15, 23, 42, 0.45)",
+        "plot_bgcolor": "rgba(10, 17, 32, 0.55)",
+        "font": {"color": "#E2E8F0", "family": "Plus Jakarta Sans, Inter, sans-serif", "size": 12},
+        "title": {
+            "text": title,
+            "x": 0.02,
+            "xanchor": "left",
+            "y": 0.96,
+            "font": {"size": 14, "color": "#F8FAFC"},
+        },
+        "height": height,
+        "margin": margin or {"l": 24, "r": 28, "t": 68, "b": 42},
+        "xaxis": {
+            "title": xaxis_title,
+            "gridcolor": "rgba(148, 163, 184, 0.10)",
+            "zerolinecolor": "rgba(148, 163, 184, 0.25)",
+            "automargin": True,
+            "tickfont": {"size": 11, "color": "#94A3B8"},
+        },
+        "yaxis": {
+            "title": yaxis_title,
+            "gridcolor": "rgba(148, 163, 184, 0.08)",
+            "zerolinecolor": "rgba(148, 163, 184, 0.18)",
+            "automargin": True,
+            "tickfont": {"size": 11, "color": "#CBD5E1"},
+        },
+    }
+    if show_top_legend:
+        layout["legend"] = {
+            "orientation": "h",
+            "yanchor": "bottom",
+            "y": 1.01,
+            "xanchor": "left",
+            "x": 0.0,
+            "font": {"size": 11, "color": "#CBD5E1"},
+            "bgcolor": "rgba(0,0,0,0)",
+            "title": {"text": ""},
+        }
+    return layout
+
+
+def build_benchmark_band_figure(decision: QuoteDecision) -> go.Figure:
+    """Render a 4-track comparison chart (zero overlapping text) with shaded P25-P75 band."""
+    p = decision.parsed
+    rows = [
+        ("SQL Lane Median", decision.sql_median_revenue, "#7DD3FC"),
+        ("LightGBM Fair", decision.ml_predicted_revenue, "#34D399"),
+        ("Blended Target", decision.blended_fair_rate, "#A5B4FC"),
+        ("Carrier Quote", p.quoted_rate, "#FB7185" if decision.variance_pct > 5 else "#38BDF8"),
+    ]
+    labels = [r[0] for r in rows]
+    vals = [float(r[1]) for r in rows]
+    colors = [r[2] for r in rows]
+
+    all_x = vals + [decision.sql_p25_revenue, decision.sql_p75_revenue]
+    min_x = min(all_x)
+    max_x = max(all_x)
+    span = max(max_x - min_x, 300.0)
+    x_low = max(0.0, min_x - 0.18 * span)
+    x_high = max_x + 0.28 * span
+
+    fig = go.Figure()
+    fig.add_vrect(
+        x0=decision.sql_p25_revenue,
+        x1=decision.sql_p75_revenue,
+        fillcolor="rgba(56, 189, 248, 0.12)",
+        line=dict(color="rgba(56, 189, 248, 0.30)", width=1, dash="dot"),
+        annotation_text=f"P25–P75 Band (${decision.sql_p25_revenue:,.0f}–${decision.sql_p75_revenue:,.0f})",
+        annotation_position="top left",
+        annotation_font=dict(size=10, color="#7DD3FC"),
+    )
+
+    for lbl, val, col in rows:
+        fig.add_trace(
+            go.Scatter(
+                x=[x_low, val],
+                y=[lbl, lbl],
+                mode="lines",
+                line=dict(color="rgba(148, 163, 184, 0.22)", width=2),
+                showlegend=False,
+                hoverinfo="skip",
+            )
+        )
+
+    fig.add_trace(
+        go.Scatter(
+            x=vals,
+            y=labels,
+            mode="markers+text",
+            marker=dict(size=13, color=colors, line=dict(color="#070B14", width=1.5)),
+            text=[f"  ${v:,.0f}" for v in vals],
+            textposition="middle right",
+            textfont=dict(size=11, color="#F1F5F9", family="JetBrains Mono, monospace"),
+            showlegend=False,
+            hovertemplate="%{y}: <b>$%{x:,.0f}</b><extra></extra>",
+        )
+    )
+
+    layout = base_plotly_layout(
+        title="Quote vs. Historical P25–P75 Band & Fair Targets",
+        height=290,
+        xaxis_title="Linehaul Rate ($ USD)",
+        margin={"l": 120, "r": 32, "t": 62, "b": 42},
+        show_top_legend=False,
+    )
+    layout["xaxis"]["range"] = [x_low, x_high]
+    layout["xaxis"]["tickprefix"] = "$"
+    layout["yaxis"]["categoryorder"] = "array"
+    layout["yaxis"]["categoryarray"] = labels
+    fig.update_layout(**layout)
+    return fig
+
+
+def build_shap_bar_figure(
+    shap_rows: list[dict[str, Any]],
+    title: str,
+    y_col: str = "label",
+    height: int = 360,
+) -> go.Figure:
+    """Render horizontal SHAP bars with symmetric text padding so labels never collide."""
+    df = pd.DataFrame(shap_rows).sort_values("abs_shap", ascending=True).copy()
+    vals = df["shap_usd"].astype(float).tolist()
+    min_v = min(vals) if vals else 0.0
+    max_v = max(vals) if vals else 0.0
+    span = max(max_v - min_v, 150.0)
+    left_pad = (min(0.0, min_v) - 0.36 * span) if min_v < 0 else -0.05 * span
+    right_pad = max(0.0, max_v) + 0.32 * span
+
+    df["direction"] = df["shap_usd"].apply(lambda x: "Increases Cost" if x >= 0 else "Lowers Cost")
+    df["fmt"] = df["shap_usd"].apply(lambda v: f"+${v:,.0f}" if v >= 0 else f"-${abs(v):,.0f}")
+
+    fig = px.bar(
+        df,
+        x="shap_usd",
+        y=y_col,
+        color="direction",
+        orientation="h",
+        color_discrete_map={"Increases Cost": "#38BDF8", "Lowers Cost": "#818CF8"},
+        text="fmt",
+    )
+    fig.update_traces(
+        textposition="outside",
+        cliponaxis=True,
+        textfont=dict(size=11, color="#E2E8F0", family="JetBrains Mono, monospace"),
+    )
+    layout = base_plotly_layout(
+        title=title,
+        height=height,
+        xaxis_title="Cost Impact ($ USD)",
+        yaxis_title=None,
+        margin={"l": 145, "r": 28, "t": 72, "b": 42},
+        show_top_legend=True,
+    )
+    layout["xaxis"]["range"] = [left_pad, right_pad]
+    layout["xaxis"]["tickprefix"] = "$"
+    fig.update_layout(**layout)
+    return fig
 
 
 # ---------------------------------------------------------------------------
@@ -253,7 +554,7 @@ def get_cached_named_query(name: str) -> pd.DataFrame:
 
 
 def resolve_gemini_key(sidebar_key: str) -> str:
-    """Resolve Gemini key from sidebar BYOK, st.secrets, or .env without failing if secrets.toml is absent."""
+    """Resolve Gemini key from sidebar BYOK, st.secrets, or .env."""
     if sidebar_key.strip():
         return sidebar_key.strip()
     try:
@@ -265,12 +566,15 @@ def resolve_gemini_key(sidebar_key: str) -> str:
     return os.getenv("GEMINI_API_KEY", "").strip()
 
 
-def render_kpi_card(label: str, value: str, delta: str) -> str:
+def kpi_tile_html(label: str, value: str, subtext: str, sub_class: str = "") -> str:
+    cls = f"kpi-sub {sub_class}".strip()
     return (
         f'<div class="kpi-card">'
-        f'<div class="kpi-label">{label}</div>'
-        f'<div class="kpi-value">{value}</div>'
-        f'<div class="kpi-delta">{delta}</div>'
+        f'  <div>'
+        f'    <div class="kpi-label">{label}</div>'
+        f'    <div class="kpi-value">{value}</div>'
+        f'  </div>'
+        f'  <div class="{cls}">{subtext}</div>'
         f"</div>"
     )
 
@@ -290,8 +594,8 @@ with st.sidebar:
     byok_input = st.text_input(
         "Gemini API Key (Optional BYOK)",
         type="password",
-        placeholder="Paste key or leave blank for free Demo Mode",
-        help="Runs 100% free without a key using deterministic regex + DuckDB + LightGBM.",
+        placeholder="Leave blank for free Demo Mode",
+        help="Runs 100% free without an API key using deterministic regex + DuckDB + LightGBM.",
     )
     active_gemini_key = resolve_gemini_key(byok_input)
     if active_gemini_key:
@@ -306,75 +610,66 @@ with st.sidebar:
     base_metrics = model_artifact["metrics"]["baseline"]
     st.markdown(
         f"""
-        - **DuckDB Artifact:** `{db_size_mb:.2f} MB` (`85,410` shipments)
+        - **DuckDB Artifact:** `{db_size_mb:.2f} MB` (`85,410` loads)
         - **LightGBM Artifact:** `{model_artifact.get('artifact_size_mb', 0.24):.2f} MB`
-        - **2024 Holdout R²:** `{lgb_metrics['r2']:.4f}` vs Baseline `{base_metrics['r2']:.4f}`
+        - **2024 Holdout R²:** `{lgb_metrics['r2']:.4f}` vs `{base_metrics['r2']:.4f}`
         - **2024 Holdout MAE:** `${lgb_metrics['mae']:,.2f}` vs `${base_metrics['mae']:,.2f}`
         """
     )
     st.divider()
     st.caption(
-        "Data Transparency: Independent applied prototype built on the open **Kaggle Logistics Operations Database** "
-        "(2022–2024) + simulated RFQ test quotes."
+        "Applied prototype built on the open **Kaggle Logistics Operations Database** "
+        "(2022–2024) paired with simulated RFQ test quotes."
     )
 
 
 # ---------------------------------------------------------------------------
-# Hero Banner & Top Network KPIs
+# Hero Banner & Equal-Height KPI Grid
 # ---------------------------------------------------------------------------
 st.markdown(
     """
-    <div class="glass-hero">
-        <div class="hero-badge">Freight Intelligence &amp; Procurement Copilot</div>
+    <div class="gemini-hero">
+        <div class="hero-eyebrow">✦ Freight Intelligence &amp; Procurement Copilot</div>
         <h1 class="hero-title">ShipSense</h1>
         <p class="hero-subtitle">
             DuckDB lane benchmarking, leak-free LightGBM + SHAP cost modeling, and an AI RFQ analyzer
-            for instant rate benchmarking, leakage detection, and carrier negotiation decisions.
+            for instant rate auditing, leakage detection, and carrier negotiation decisions.
         </p>
     </div>
-    <div class="transparency-note">
-        <strong>Dataset &amp; Simulation Notice:</strong> Built on the open <strong>Kaggle Logistics Operations Database</strong>
-        (85,410 loads &amp; trips across 58 US lanes, 2022–2024) paired with simulated WhatsApp/email RFQ test quotes.
+    <div class="transparency-bar">
+        <span><strong>Transparency Notice:</strong> Built on the public <strong>Kaggle Logistics Operations Database</strong>
+        (85,410 loads across 58 US lanes, 2022–2024) + simulated WhatsApp/email RFQ test quotes.</span>
     </div>
     """,
     unsafe_allow_html=True,
 )
 
-k1, k2, k3, k4 = st.columns(4)
-k1.markdown(
-    render_kpi_card(
+top_grid_html = (
+    '<div class="kpi-grid">'
+    + kpi_tile_html(
         "Network Freight Spend",
         f"${kpis['total_freight_spend'] / 1e6:,.1f}M",
-        f"{int(kpis['total_loads']):,} loads across {int(kpis['total_lanes'])} lanes",
-    ),
-    unsafe_allow_html=True,
-)
-k2.markdown(
-    render_kpi_card(
+        f"{int(kpis['total_loads']):,} loads • {int(kpis['total_lanes'])} lanes",
+    )
+    + kpi_tile_html(
         "Median Linehaul Rate",
         f"${kpis['median_rate_per_mile']:.2f}/mi",
-        f"Network avg ${kpis['avg_rate_per_mile']:.2f}/mi",
-    ),
-    unsafe_allow_html=True,
-)
-k3.markdown(
-    render_kpi_card(
+        f"Network mean ${kpis['avg_rate_per_mile']:.2f}/mi",
+    )
+    + kpi_tile_html(
         "On-Time Delivery SLA",
         f"{kpis['on_time_delivery_pct']:.1f}%",
-        f"Avg delivery detention {kpis['avg_delivery_detention_min']:.0f} min",
-    ),
-    unsafe_allow_html=True,
-)
-k4.markdown(
-    render_kpi_card(
-        "Fleet Fuel Efficiency",
+        f"{kpis['avg_delivery_detention_min']:.0f} min avg detention",
+    )
+    + kpi_tile_html(
+        "Fleet Fuel & ML Accuracy",
         f"{kpis['avg_fleet_mpg']:.2f} MPG",
-        "LightGBM 2024 R²: " + f"{lgb_metrics['r2']:.3f}",
-    ),
-    unsafe_allow_html=True,
+        f"2024 Holdout R²: {lgb_metrics['r2']:.3f}",
+        "kpi-sub-emerald",
+    )
+    + "</div>"
 )
-
-st.markdown("<div style='height: 0.65rem;'></div>", unsafe_allow_html=True)
+st.markdown(top_grid_html, unsafe_allow_html=True)
 
 tab1, tab2, tab3 = st.tabs(
     [
@@ -397,14 +692,14 @@ def _render_decision_card(decision: QuoteDecision) -> None:
     p = decision.parsed
     st.markdown(
         f"""
-        <div class="roi-card">
-            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+        <div class="roi-header-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
                 <div>
-                    <span style="font-size:0.78rem; color:#94A3B8; text-transform:uppercase; letter-spacing:0.05em;">
+                    <div style="font-size:0.73rem; color:#94A3B8; text-transform:uppercase; letter-spacing:0.06em; font-weight:600;">
                         ROI Procurement Decision Card • {p.parser_mode}
-                    </span>
-                    <h3 style="margin:0.15rem 0 0 0; color:#F8FAFC;">
-                        {decision.lane_name} ({int(decision.distance_miles):,} mi) &nbsp;|&nbsp; {p.load_type} • {p.booking_type}
+                    </div>
+                    <h3 style="margin:0.2rem 0 0 0; color:#F8FAFC; font-size:1.3rem; font-weight:700;">
+                        {decision.lane_name} ({int(decision.distance_miles):,} mi) &nbsp;·&nbsp; {p.load_type} · {p.booking_type}
                     </h3>
                 </div>
                 <span class="verdict-pill verdict-{tone}">{decision.verdict}</span>
@@ -414,147 +709,121 @@ def _render_decision_card(decision: QuoteDecision) -> None:
         unsafe_allow_html=True,
     )
 
-    m1, m2, m3, m4 = st.columns(4)
-    m1.metric(
-        "Carrier Quoted Rate",
-        f"${p.quoted_rate:,.0f}",
-        f"${decision.quoted_rpm:.2f}/mi • {int(p.weight_lbs):,} lbs",
+    var_class = (
+        "kpi-sub-coral"
+        if decision.variance_pct > 5
+        else ("kpi-sub-emerald" if decision.variance_pct <= 0 else "")
     )
-    m2.metric(
-        "Blended Fair Target",
-        f"${decision.blended_fair_rate:,.0f}",
-        f"SQL ${decision.sql_median_revenue:,.0f} | ML ${decision.ml_predicted_revenue:,.0f}",
+    decision_grid_html = (
+        '<div class="kpi-grid">'
+        + kpi_tile_html(
+            "Carrier Quoted Rate",
+            f"${p.quoted_rate:,.0f}",
+            f"${decision.quoted_rpm:.2f}/mi • {int(p.weight_lbs):,} lbs",
+        )
+        + kpi_tile_html(
+            "Blended Fair Target",
+            f"${decision.blended_fair_rate:,.0f}",
+            f"SQL ${decision.sql_median_revenue:,.0f} • ML ${decision.ml_predicted_revenue:,.0f}",
+            "kpi-sub-emerald",
+        )
+        + kpi_tile_html(
+            "Variance vs. Market",
+            f"{decision.variance_pct:+.1f}%",
+            f"Est. savings: ${decision.estimated_savings_usd:,.0f}",
+            var_class,
+        )
+        + kpi_tile_html(
+            "Lane SLA & Fuel",
+            f"{decision.on_time_delivery_pct:.1f}% OT",
+            f"{decision.avg_detention_min:.0f}m detention • {decision.lane_avg_mpg:.2f} MPG",
+            "kpi-sub-muted",
+        )
+        + "</div>"
     )
-    m3.metric(
-        "Variance vs Market",
-        f"{decision.variance_pct:+.1f}%",
-        f"Est. Savings: ${decision.estimated_savings_usd:,.0f}",
-    )
-    m4.metric(
-        "Lane SLA & Fuel",
-        f"{decision.on_time_delivery_pct:.1f}% OT",
-        f"{decision.avg_detention_min:.0f}m detention • {decision.lane_avg_mpg:.2f} MPG",
-    )
+    st.markdown(decision_grid_html, unsafe_allow_html=True)
 
-    c_left, c_right = st.columns([1.15, 1.0])
+    c_left, c_right = st.columns([1.05, 1.0], gap="large")
     with c_left:
-        st.markdown("##### Procurement Intelligence & Risk Notes")
-        st.info(f"**Copilot Summary:** {decision.copilot_summary}")
         st.markdown(
             f"""
-            - **On-Time & Detention Risk:** {decision.on_time_risk_note}
-            - **Fuel / MPG Efficiency Note:** {decision.fuel_efficiency_note}
-            - **Spot vs. Dedicated Context:** {decision.spot_vs_dedicated_note}
-            """
+            <div class="insight-panel">
+                <div class="section-heading" style="margin-top:0; font-size:1.02rem;">Procurement Intelligence &amp; Risk Notes</div>
+                <div class="copilot-callout">
+                    <strong>Copilot Recommendation:</strong> {decision.copilot_summary}
+                </div>
+                <ul class="risk-list">
+                    <li><strong>On-Time &amp; Detention Risk:</strong> {decision.on_time_risk_note}</li>
+                    <li><strong>Fuel / MPG Efficiency:</strong> {decision.fuel_efficiency_note}</li>
+                    <li><strong>Spot vs. Dedicated Spread:</strong> {decision.spot_vs_dedicated_note}</li>
+                </ul>
+            </div>
+            """,
+            unsafe_allow_html=True,
         )
-
-        # Bullet / benchmark bar chart
-        fig_band = go.Figure()
-        fig_band.add_trace(
-            go.Bar(
-                x=[decision.sql_p75_revenue - decision.sql_p25_revenue],
-                y=["Market Band"],
-                base=[decision.sql_p25_revenue],
-                orientation="h",
-                name="Historical P25–P75",
-                marker_color="rgba(56, 189, 248, 0.28)",
-                hovertemplate="P25: $%{base:,.0f}<br>P75: $%{x:,.0f}<extra></extra>",
-            )
-        )
-        for label, val, color, symbol in [
-            ("SQL Median", decision.sql_median_revenue, "#7DD3FC", "diamond"),
-            ("LightGBM Fair", decision.ml_predicted_revenue, "#34D399", "circle"),
-            ("Quoted Rate", p.quoted_rate, "#FB7185" if decision.variance_pct > 5 else "#38BDF8", "star"),
-        ]:
-            fig_band.add_trace(
-                go.Scatter(
-                    x=[val],
-                    y=["Market Band"],
-                    mode="markers+text",
-                    name=label,
-                    text=[f"{label}: ${val:,.0f}"],
-                    textposition="top center",
-                    marker=dict(size=14, color=color, symbol=symbol),
-                )
-            )
-        fig_band.update_layout(
-            **PLOTLY_LAYOUT,
-            title="Quoted Rate vs. Historical P25–P75 & LightGBM Target",
-            height=240,
-            showlegend=True,
-            legend=dict(orientation="h", y=-0.25),
-        )
-        fig_band.update_yaxes(showticklabels=False)
-        st.plotly_chart(fig_band, width="stretch")
+        st.plotly_chart(build_benchmark_band_figure(decision), width="stretch")
 
     with c_right:
-        st.markdown("##### Local SHAP Cost Drivers (Pre-Booking)")
-        shap_df = pd.DataFrame(decision.shap_drivers)
-        if not shap_df.empty:
-            shap_df["direction"] = shap_df["shap_usd"].apply(
-                lambda x: "Increases Cost" if x >= 0 else "Lowers Cost"
+        if decision.shap_drivers:
+            fig_shap = build_shap_bar_figure(
+                decision.shap_drivers,
+                title="Local SHAP Cost Drivers (Pre-Booking Features)",
+                height=390,
             )
-            shap_df = shap_df.sort_values("abs_shap", ascending=True)
-            fig_shap = px.bar(
-                shap_df,
-                x="shap_usd",
-                y="label",
-                color="direction",
-                orientation="h",
-                color_discrete_map={"Increases Cost": "#38BDF8", "Lowers Cost": "#818CF8"},
-                text=shap_df["shap_usd"].apply(lambda v: f"{v:+,.0f}$"),
-                title="Top Feature Contributions to Fair Cost ($)",
-            )
-            fig_shap.update_layout(**PLOTLY_LAYOUT, height=340, showlegend=True)
-            fig_shap.update_traces(textposition="outside", cliponaxis=False)
             st.plotly_chart(fig_shap, width="stretch")
 
-    with st.expander("Parsed Quote Fields & Tool Execution Trace"):
-        st.json(
-            {
-                "parsed_rfq": {
-                    "origin_city": p.origin_city,
-                    "destination_city": p.destination_city,
-                    "load_type": p.load_type,
-                    "booking_type": p.booking_type,
-                    "weight_lbs": p.weight_lbs,
-                    "quoted_rate_usd": p.quoted_rate,
-                    "transit_days": p.transit_days,
-                    "rate_basis": p.rate_basis,
-                },
-                "tool_trace": decision.tool_trace,
-            }
-        )
+        with st.expander("Inspect Parsed RFQ Fields & Tool Execution Trace"):
+            st.json(
+                {
+                    "parsed_rfq": {
+                        "origin_city": p.origin_city,
+                        "destination_city": p.destination_city,
+                        "load_type": p.load_type,
+                        "booking_type": p.booking_type,
+                        "weight_lbs": p.weight_lbs,
+                        "quoted_rate_usd": p.quoted_rate,
+                        "transit_days": p.transit_days,
+                        "rate_basis": p.rate_basis,
+                    },
+                    "tool_trace": decision.tool_trace,
+                }
+            )
 
 
 with tab1:
-    st.markdown("### Messy RFQ Quote Analyzer & Procurement Copilot")
+    st.markdown('<div class="section-heading">Messy RFQ Quote Analyzer &amp; Procurement Copilot</div>', unsafe_allow_html=True)
+    st.markdown(
+        '<div class="section-caption">Paste an unstructured WhatsApp/email quote or compare a multi-bid carrier CSV against DuckDB lane benchmarks and LightGBM fair-rate targets.</div>',
+        unsafe_allow_html=True,
+    )
+
     copilot_mode = st.radio(
-        "Workflow",
+        "Workflow Mode",
         ["Single WhatsApp / Email RFQ Quote", "Multi-Bid Carrier CSV Comparison"],
         horizontal=True,
+        label_visibility="collapsed",
     )
 
     if copilot_mode == "Single WhatsApp / Email RFQ Quote":
         preset_names = list(SAMPLE_RFQS.keys())
-        col_preset, col_btn = st.columns([3, 1])
+        col_preset, col_btn = st.columns([3.2, 1.0])
         with col_preset:
-            selected_preset = st.selectbox("Load Sample Simulated RFQ Quote", preset_names)
+            selected_preset = st.selectbox("Sample Simulated RFQ Presets", preset_names)
         if "rfq_text_area" not in st.session_state:
             st.session_state["rfq_text_area"] = SAMPLE_RFQS[preset_names[0]]
         with col_btn:
-            st.markdown("<div style='height: 1.7rem;'></div>", unsafe_allow_html=True)
-            if st.button("Load Preset into Editor", width="stretch"):
+            st.markdown("<div style='height: 1.72rem;'></div>", unsafe_allow_html=True)
+            if st.button("Load Preset", width="stretch"):
                 st.session_state["rfq_text_area"] = SAMPLE_RFQS[selected_preset]
 
         quote_text = st.text_area(
-            "Paste Unstructured Carrier Quote (WhatsApp / Email / SMS)",
+            "Unstructured Carrier Quote (WhatsApp / Email / SMS)",
             key="rfq_text_area",
-            height=120,
+            height=105,
         )
 
         if st.button("Analyze Quote & Generate ROI Decision Card", type="primary"):
-            with st.spinner("Running RFQ extraction, DuckDB benchmark, and LightGBM + SHAP..."):
+            with st.spinner("Extracting RFQ terms, querying DuckDB benchmarks, and running LightGBM + SHAP..."):
                 decision = analyze_rfq_quote(
                     quote_text=quote_text,
                     api_key=active_gemini_key,
@@ -563,7 +832,6 @@ with tab1:
                 )
             _render_decision_card(decision)
         else:
-            # Auto-render initial sample so recruiters immediately see the full ROI Decision Card on first load
             initial_decision = analyze_rfq_quote(
                 quote_text=st.session_state["rfq_text_area"],
                 api_key="",
@@ -574,14 +842,11 @@ with tab1:
 
     else:
         st.caption(
-            "Upload a multi-bid carrier CSV (`carrier, origin, destination, load_type, booking_type, weight_lbs, quoted_rate, transit_days`) "
-            "or evaluate the built-in 5-bid tender sample."
+            "Upload a carrier bid CSV (`carrier, origin, destination, load_type, booking_type, weight_lbs, quoted_rate, transit_days`) "
+            "or inspect the built-in 5-bid tender sample."
         )
         uploaded_csv = st.file_uploader("Upload Multi-Bid CSV (Optional)", type=["csv"])
-        if uploaded_csv is not None:
-            bids_input = pd.read_csv(uploaded_csv)
-        else:
-            bids_input = pd.read_csv(io.StringIO(SAMPLE_MULTI_BID_CSV))
+        bids_input = pd.read_csv(uploaded_csv) if uploaded_csv is not None else pd.read_csv(io.StringIO(SAMPLE_MULTI_BID_CSV))
 
         st.download_button(
             "Download Sample Multi-Bid CSV",
@@ -599,9 +864,16 @@ with tab1:
                 y=["Quoted ($)", "Fair Target ($)"],
                 barmode="group",
                 color_discrete_sequence=["#38BDF8", "#34D399"],
-                title="Carrier Bid Comparison vs. ShipSense Fair Target ($)",
             )
-            fig_bids.update_layout(**PLOTLY_LAYOUT, height=340)
+            layout_bids = base_plotly_layout(
+                title="Carrier Bid Comparison vs. ShipSense Fair Target",
+                height=360,
+                xaxis_title="Carrier",
+                yaxis_title="Rate ($ USD)",
+                margin={"l": 48, "r": 24, "t": 72, "b": 44},
+            )
+            layout_bids["yaxis"]["tickprefix"] = "$"
+            fig_bids.update_layout(**layout_bids)
             st.plotly_chart(fig_bids, width="stretch")
 
 
@@ -609,21 +881,20 @@ with tab1:
 # TAB 2: Lane Benchmarks & SQL Explorer
 # ===========================================================================
 with tab2:
-    st.markdown("### SQL Freight Intelligence Layer (DuckDB)")
-    st.caption(
-        "All tables and charts below execute directly against the compact `shipsense.duckdb` database "
-        "using the multi-table JOINs, CTEs, and window functions in `sql/freight_benchmarks.sql`."
+    st.markdown('<div class="section-heading">SQL Freight Intelligence Layer (DuckDB)</div>', unsafe_allow_html=True)
+    st.markdown(
+        '<div class="section-caption">Live analytical queries powered by multi-table JOINs, CTEs, and window functions (<code>RANK</code>, <code>DENSE_RANK</code>, <code>PERCENTILE_CONT</code>, <code>LAG</code>) over 85,410 shipments.</div>',
+        unsafe_allow_html=True,
     )
 
-    # Analytical Visuals backed by named SQL queries
     spot_spread_df = get_cached_named_query("spot_vs_dedicated_spread")
     monthly_df = get_cached_named_query("monthly_rate_momentum")
     fleet_df = get_cached_named_query("fleet_ontime_fuel_scorecard")
     leakage_df = get_cached_named_query("cost_leakage_flags")
 
-    v1, v2 = st.columns(2)
+    v1, v2 = st.columns(2, gap="large")
     with v1:
-        top_spread = spot_spread_df.sort_values("spot_vs_dedicated_pct", ascending=False).head(12)
+        top_spread = spot_spread_df.sort_values("spot_vs_dedicated_pct", ascending=False).head(10)
         fig_spread = go.Figure()
         fig_spread.add_trace(
             go.Bar(
@@ -643,45 +914,58 @@ with tab2:
                 marker_color="#818CF8",
             )
         )
-        fig_spread.update_layout(
-            **PLOTLY_LAYOUT,
-            barmode="group",
+        layout_spread = base_plotly_layout(
+            title="Top 10 Lanes: Spot vs. Dedicated Rate/Mile",
             height=380,
-            title="Top Lanes by Spot vs. Dedicated Rate/Mile Spread",
+            xaxis_title="Median Rate per Mile ($)",
+            margin={"l": 155, "r": 24, "t": 72, "b": 44},
         )
-        fig_spread.update_yaxes(autorange="reversed")
+        layout_spread["barmode"] = "group"
+        layout_spread["xaxis"]["tickprefix"] = "$"
+        layout_spread["yaxis"]["autorange"] = "reversed"
+        fig_spread.update_layout(**layout_spread)
         st.plotly_chart(fig_spread, width="stretch")
 
     with v2:
         fig_mom = go.Figure()
         fig_mom.add_trace(
+            go.Bar(
+                x=monthly_df["month_start"],
+                y=monthly_df["load_volume"],
+                name="Monthly Loads",
+                yaxis="y2",
+                marker_color="rgba(129, 140, 248, 0.25)",
+            )
+        )
+        fig_mom.add_trace(
             go.Scatter(
                 x=monthly_df["month_start"],
                 y=monthly_df["avg_rate_per_mile"],
                 mode="lines+markers",
-                name="Avg $/mi",
+                name="Avg Rate/Mile ($)",
                 line=dict(color="#38BDF8", width=2.5),
+                marker=dict(size=5),
             )
         )
-        fig_mom.add_trace(
-            go.Bar(
-                x=monthly_df["month_start"],
-                y=monthly_df["load_volume"],
-                name="Monthly Volume",
-                yaxis="y2",
-                marker_color="rgba(125, 211, 252, 0.22)",
-            )
-        )
-        fig_mom.update_layout(
-            **PLOTLY_LAYOUT,
+        layout_mom = base_plotly_layout(
+            title="Monthly Rate/Mile & Volume Momentum (LAG Window)",
             height=380,
-            title="Monthly Network Rate/Mile & Volume Momentum (LAG Window)",
-            yaxis2=dict(overlaying="y", side="right", showgrid=False, title="Loads"),
-            legend=dict(orientation="h", y=-0.2),
+            xaxis_title="Dispatch Month",
+            yaxis_title="Avg Rate/Mile ($)",
+            margin={"l": 56, "r": 56, "t": 72, "b": 44},
         )
+        layout_mom["yaxis"]["tickprefix"] = "$"
+        layout_mom["yaxis2"] = {
+            "title": "Loads",
+            "overlaying": "y",
+            "side": "right",
+            "showgrid": False,
+            "tickfont": {"size": 11, "color": "#94A3B8"},
+        }
+        fig_mom.update_layout(**layout_mom)
         st.plotly_chart(fig_mom, width="stretch")
 
-    v3, v4 = st.columns(2)
+    v3, v4 = st.columns(2, gap="large")
     with v3:
         fig_fleet = px.scatter(
             fleet_df,
@@ -690,45 +974,64 @@ with tab2:
             size="completed_trips",
             color="make",
             hover_data=["unit_number", "avg_total_detention_min", "safety_incidents"],
-            title="Fleet Asset Efficiency: Fuel MPG vs. On-Time Delivery %",
         )
-        fig_fleet.update_layout(**PLOTLY_LAYOUT, height=350)
+        layout_fleet = base_plotly_layout(
+            title="Fleet Efficiency: Fuel MPG vs. On-Time Delivery %",
+            height=370,
+            xaxis_title="Average Fuel Efficiency (MPG)",
+            yaxis_title="On-Time Delivery (%)",
+            margin={"l": 56, "r": 24, "t": 76, "b": 44},
+        )
+        fig_fleet.update_layout(**layout_fleet)
         st.plotly_chart(fig_fleet, width="stretch")
 
     with v4:
         leak_by_reason = (
             leakage_df.groupby("leakage_reason", as_index=False)
             .agg(flagged_loads=("excess_cost_usd", "count"), recoverable_usd=("excess_cost_usd", "sum"))
+            .sort_values("recoverable_usd", ascending=True)
         )
+        max_rec = float(leak_by_reason["recoverable_usd"].max()) if not leak_by_reason.empty else 1000.0
         fig_leak = px.bar(
-            leak_by_reason.sort_values("recoverable_usd", ascending=True),
+            leak_by_reason,
             x="recoverable_usd",
             y="leakage_reason",
             orientation="h",
-            text=leak_by_reason.sort_values("recoverable_usd", ascending=True)["recoverable_usd"].apply(
-                lambda x: f"${x:,.0f}"
-            ),
+            text=leak_by_reason["recoverable_usd"].apply(lambda x: f"${x:,.0f}"),
             color_discrete_sequence=["#FB7185"],
-            title="Top-500 Cost-Leakage Flags: Recoverable Spend ($)",
         )
-        fig_leak.update_layout(**PLOTLY_LAYOUT, height=350)
-        fig_leak.update_traces(textposition="outside", cliponaxis=False)
+        fig_leak.update_traces(
+            textposition="outside",
+            cliponaxis=True,
+            textfont=dict(size=11, color="#F8FAFC", family="JetBrains Mono, monospace"),
+        )
+        layout_leak = base_plotly_layout(
+            title="Top-500 Cost-Leakage Flags: Recoverable Spend",
+            height=370,
+            xaxis_title="Recoverable Excess Spend ($ USD)",
+            yaxis_title=None,
+            margin={"l": 165, "r": 32, "t": 68, "b": 44},
+            show_top_legend=False,
+        )
+        layout_leak["xaxis"]["range"] = [0, max_rec * 1.28]
+        layout_leak["xaxis"]["tickprefix"] = "$"
+        fig_leak.update_layout(**layout_leak)
         st.plotly_chart(fig_leak, width="stretch")
 
     st.divider()
-    st.markdown("#### Interactive SQL Explorer (`sql/freight_benchmarks.sql`)")
+    st.markdown('<div class="section-heading">Interactive Read-Only SQL Explorer</div>', unsafe_allow_html=True)
     query_options = {q.title: q for q in named_queries.values()}
-    selected_title = st.selectbox("Load Analytical Query Template", list(query_options.keys()))
+    selected_title = st.selectbox("Load Analytical SQL Template (`sql/freight_benchmarks.sql`)", list(query_options.keys()))
     selected_q = query_options[selected_title]
     st.caption(selected_q.description)
 
     sql_input = st.text_area(
-        "Read-Only DuckDB SQL Editor (`shipments_fact`, `routes`, `trucks`, `truck_maint_safety`, `driver_scorecard`)",
+        "DuckDB Read-Only Query Editor (`shipments_fact`, `routes`, `trucks`, `truck_maint_safety`, `driver_scorecard`)",
         value=selected_q.sql,
-        height=230,
+        height=210,
     )
 
-    run_col, dl_col = st.columns([1, 3])
+    run_col, dl_col = st.columns([1.2, 3.0])
     with run_col:
         execute_clicked = st.button("Run SQL Query", type="primary", width="stretch")
 
@@ -762,32 +1065,24 @@ with tab2:
 # TAB 3: ML Cost Predictor & SHAP
 # ===========================================================================
 with tab3:
-    st.markdown("### Leak-Free LightGBM Cost Predictor & SHAP Explainability")
-    st.caption(
-        "Trained chronologically on 2022–2023 bookings (56,754 loads) and evaluated on 2024 holdout bookings "
-        "(28,656 loads) using strictly pre-booking RFQ features."
+    st.markdown('<div class="section-heading">Leak-Free LightGBM Cost Predictor &amp; SHAP Explainability</div>', unsafe_allow_html=True)
+    st.markdown(
+        '<div class="section-caption">Chronological split: trained on 2022–2023 bookings (56,754 loads) and evaluated out-of-time on 2024 bookings (28,656 loads) using strictly pre-booking RFQ features.</div>',
+        unsafe_allow_html=True,
     )
 
     mae_imp = 100.0 * (base_metrics["mae"] - lgb_metrics["mae"]) / base_metrics["mae"]
-    b1, b2, b3, b4 = st.columns(4)
-    b1.markdown(
-        render_kpi_card("LightGBM 2024 MAE", f"${lgb_metrics['mae']:,.2f}", f"{mae_imp:.1f}% lower error vs Baseline"),
-        unsafe_allow_html=True,
+    ml_grid_html = (
+        '<div class="kpi-grid">'
+        + kpi_tile_html("LightGBM 2024 MAE", f"${lgb_metrics['mae']:,.2f}", f"{mae_imp:.1f}% lower error vs. baseline", "kpi-sub-emerald")
+        + kpi_tile_html("Baseline 2024 MAE", f"${base_metrics['mae']:,.2f}", f"Median ${model_artifact['train_median_rpm']:.2f}/mi × distance", "kpi-sub-muted")
+        + kpi_tile_html("LightGBM 2024 RMSE", f"${lgb_metrics['rmse']:,.2f}", f"Baseline RMSE ${base_metrics['rmse']:,.2f}")
+        + kpi_tile_html("LightGBM 2024 R²", f"{lgb_metrics['r2']:.4f}", f"Baseline R² {base_metrics['r2']:.4f} • MAPE {lgb_metrics['mape_pct']:.1f}%", "kpi-sub-emerald")
+        + "</div>"
     )
-    b2.markdown(
-        render_kpi_card("Baseline 2024 MAE", f"${base_metrics['mae']:,.2f}", f"Global median ${model_artifact['train_median_rpm']:.2f}/mi × dist"),
-        unsafe_allow_html=True,
-    )
-    b3.markdown(
-        render_kpi_card("LightGBM 2024 RMSE", f"${lgb_metrics['rmse']:,.2f}", f"Baseline RMSE ${base_metrics['rmse']:,.2f}"),
-        unsafe_allow_html=True,
-    )
-    b4.markdown(
-        render_kpi_card("LightGBM 2024 R²", f"{lgb_metrics['r2']:.4f}", f"Baseline R² {base_metrics['r2']:.4f} | MAPE {lgb_metrics['mape_pct']:.1f}%"),
-        unsafe_allow_html=True,
-    )
+    st.markdown(ml_grid_html, unsafe_allow_html=True)
 
-    with st.expander("Anti-Leakage Feature Governance (Interview-Ready Audit)"):
+    with st.expander("Anti-Leakage Feature Governance (Pre-Booking vs. Excluded Post-Dispatch Fields)"):
         g1, g2 = st.columns(2)
         with g1:
             st.markdown("**Allowed Pre-Booking Features (14)**")
@@ -796,19 +1091,36 @@ with tab3:
             st.markdown("**Strictly Excluded Post-Dispatch / Leakage Columns**")
             st.code(", ".join(sorted(FORBIDDEN_LEAKAGE_COLUMNS)), language="text")
 
-    c_global, c_scatter = st.columns(2)
+    c_global, c_scatter = st.columns(2, gap="large")
     with c_global:
         global_shap_df = pd.DataFrame(model_artifact["global_shap"]).sort_values("mean_abs_shap", ascending=True)
+        max_gs = float(global_shap_df["mean_abs_shap"].max()) if not global_shap_df.empty else 100.0
         fig_global = px.bar(
             global_shap_df,
             x="mean_abs_shap",
             y="label",
             orientation="h",
+            text=global_shap_df["mean_abs_shap"].apply(lambda v: f"${v:,.0f}"),
             color="mean_abs_shap",
             color_continuous_scale=["#1E3A8A", "#38BDF8", "#7DD3FC"],
-            title="Global SHAP Feature Importance (Mean |SHAP| USD, 2024 Sample)",
         )
-        fig_global.update_layout(**PLOTLY_LAYOUT, height=400, coloraxis_showscale=False)
+        fig_global.update_traces(
+            textposition="outside",
+            cliponaxis=True,
+            textfont=dict(size=10, color="#CBD5E1", family="JetBrains Mono, monospace"),
+        )
+        layout_global = base_plotly_layout(
+            title="Global SHAP Feature Importance (2024 Holdout Sample)",
+            height=410,
+            xaxis_title="Mean |SHAP| Impact ($ USD)",
+            yaxis_title=None,
+            margin={"l": 145, "r": 32, "t": 68, "b": 44},
+            show_top_legend=False,
+        )
+        layout_global["coloraxis_showscale"] = False
+        layout_global["xaxis"]["range"] = [0, max_gs * 1.24]
+        layout_global["xaxis"]["tickprefix"] = "$"
+        fig_global.update_layout(**layout_global)
         st.plotly_chart(fig_global, width="stretch")
 
     with c_scatter:
@@ -820,7 +1132,7 @@ with tab3:
                 y=eval_df["baseline_revenue"],
                 mode="markers",
                 name="Distance Baseline",
-                marker=dict(size=5, color="rgba(148, 163, 184, 0.35)"),
+                marker=dict(size=5, color="rgba(148, 163, 184, 0.32)"),
             )
         )
         fig_act.add_trace(
@@ -838,22 +1150,26 @@ with tab3:
                 x=[0, max_val],
                 y=[0, max_val],
                 mode="lines",
-                name="Perfect Prediction (y=x)",
-                line=dict(color="#34D399", dash="dash", width=1.5),
+                name="Perfect Fit (y = x)",
+                line=dict(color="#34D399", dash="dash", width=1.6),
             )
         )
-        fig_act.update_layout(
-            **PLOTLY_LAYOUT,
-            height=400,
-            title="2024 Holdout: Actual vs. Predicted Linehaul Revenue ($)",
-            xaxis_title="Actual Revenue ($)",
+        layout_act = base_plotly_layout(
+            title="2024 Holdout: Actual vs. Predicted Revenue",
+            height=410,
+            xaxis_title="Actual Linehaul Revenue ($)",
             yaxis_title="Predicted Revenue ($)",
-            legend=dict(orientation="h", y=-0.2),
+            margin={"l": 58, "r": 24, "t": 76, "b": 44},
+            show_top_legend=True,
         )
+        layout_act["xaxis"]["tickprefix"] = "$"
+        layout_act["yaxis"]["tickprefix"] = "$"
+        fig_act.update_layout(**layout_act)
         st.plotly_chart(fig_act, width="stretch")
 
     st.divider()
-    st.markdown("#### Interactive Lane Rate Simulator & Local SHAP Waterfall")
+    st.markdown('<div class="section-heading">Interactive Lane Rate Simulator &amp; Local SHAP</div>', unsafe_allow_html=True)
+
     sim_c1, sim_c2, sim_c3, sim_c4 = st.columns(4)
     with sim_c1:
         lane_choice = st.selectbox("Select OD Lane", lanes_df["lane_name"].tolist())
@@ -885,36 +1201,36 @@ with tab3:
         load_month=int(sim_month),
     )
 
-    s1, s2, s3 = st.columns(3)
-    s1.metric(
-        "Predicted Fair Revenue",
-        f"${sim_pred.predicted_revenue:,.2f}",
-        f"Base expectation ${sim_pred.base_value:,.0f}",
+    sim_grid_html = (
+        '<div class="kpi-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 0.75rem;">'
+        + kpi_tile_html(
+            "Predicted Fair Revenue",
+            f"${sim_pred.predicted_revenue:,.2f}",
+            f"Model base expectation ${sim_pred.base_value:,.0f}",
+            "kpi-sub-emerald",
+        )
+        + kpi_tile_html(
+            "Predicted Fair Rate/Mile",
+            f"${sim_pred.predicted_rate_per_mile:.3f}/mi",
+            f"{int(lane_row['typical_distance_miles']):,} mi • {int(lane_row['typical_transit_days'])}d typical transit",
+        )
+        + kpi_tile_html(
+            "Expected +/-12% Market Band",
+            f"${sim_pred.p15_band_low:,.0f} – ${sim_pred.p85_band_high:,.0f}",
+            "Pre-accessorial fair linehaul range",
+            "kpi-sub-muted",
+        )
+        + "</div>"
     )
-    s2.metric(
-        "Predicted Fair Rate/Mile",
-        f"${sim_pred.predicted_rate_per_mile:.3f}/mi",
-        f"{int(lane_row['typical_distance_miles']):,} mi • {int(lane_row['typical_transit_days'])}d typical",
-    )
-    s3.metric(
-        "Expected +/-12% Market Band",
-        f"${sim_pred.p15_band_low:,.0f} – ${sim_pred.p85_band_high:,.0f}",
-        "Pre-accessorial linehaul band",
-    )
+    st.markdown(sim_grid_html, unsafe_allow_html=True)
 
-    local_df = pd.DataFrame(sim_pred.shap_contributions[:10]).sort_values("abs_shap", ascending=True)
-    local_df["impact"] = local_df["shap_usd"].apply(lambda v: "Positive (+$)" if v >= 0 else "Negative (-$)")
-    local_df["display"] = local_df.apply(lambda r: f"{r['label']} = {r['value']}", axis=1)
-    fig_local = px.bar(
-        local_df,
-        x="shap_usd",
-        y="display",
-        color="impact",
-        orientation="h",
-        color_discrete_map={"Positive (+$)": "#38BDF8", "Negative (-$)": "#818CF8"},
-        text=local_df["shap_usd"].apply(lambda v: f"{v:+,.0f}$"),
-        title=f"Local SHAP Attribution for {lane_choice} (Base ${sim_pred.base_value:,.0f} -> ${sim_pred.predicted_revenue:,.0f})",
+    local_rows = sim_pred.shap_contributions[:10]
+    for r in local_rows:
+        r["display"] = f"{r['label']}: {r['value']}"
+    fig_local = build_shap_bar_figure(
+        local_rows,
+        title=f"Local SHAP Attribution — {lane_choice} (Base ${sim_pred.base_value:,.0f} → ${sim_pred.predicted_revenue:,.0f})",
+        y_col="display",
+        height=390,
     )
-    fig_local.update_layout(**PLOTLY_LAYOUT, height=380)
-    fig_local.update_traces(textposition="outside", cliponaxis=False)
     st.plotly_chart(fig_local, width="stretch")
