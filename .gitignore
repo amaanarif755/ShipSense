@@ -1,0 +1,21 @@
+# Raw dataset (~60 MB) — never commit to GitHub
+data/raw/
+
+# Virtual environments & secrets
+.venv/
+venv/
+.env
+.streamlit/secrets.toml
+
+# Python caches & test artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+*.log
